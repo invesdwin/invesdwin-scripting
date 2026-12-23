@@ -62,7 +62,8 @@ public class ModifiedTempFileService extends TempFileService {
     @Override
     public void deleteRCallerTempFiles() {
         super.deleteRCallerTempFiles();
-        for (final File tempFile : tempFiles) {
+        for (int elementIndex = 0; elementIndex < tempFiles.size(); elementIndex++) {
+            final File tempFile = tempFiles.get(elementIndex);
             Files.deleteQuietly(tempFile);
         }
         //prevent memory leak
